@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>d-konsertic — Concert Tickets</title>
+  <meta name="description" content="Buy concert tickets at d-konsertic: Taylor Swift, NCT DREAM, Hindia, BLACKPINK, Pamungkas, Tulus, Nadin Amizah, Bruno Mars."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#">d-<span>konsertic</span></a>
+    <nav class="nav">
+      <a href="#events">Events</a>
+      <a href="#cart">Cart</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="nav-toggle" aria-label="Open Menu">☰</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>Find your next concert.</h1>
+      <p>Official & verified tickets. Secure checkout. From stadium anthems to indie nights.</p>
+      <div class="cta">
+        <a class="btn primary" href="#events">Browse Tickets</a>
+        <a class="btn ghost" href="#contact">Need Help?</a>
+      </div>
+    </div>
+    <img class="hero-img" alt="Concert crowd" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1600&auto=format&fit=crop"/>
+  </section>
+
+  <section id="events" class="section">
+    <div class="container">
+      <div class="head-row">
+        <h2>Featured Events</h2>
+        <input id="search" class="search" type="search" placeholder="Search artist or city..."/>
+      </div>
+      <div id="cards" class="cards"></div>
+    </div>
+  </section>
+
+  <section id="cart" class="cart section">
+    <div class="container">
+      <h2>Your Cart</h2>
+      <div id="cart-list" class="cart-list empty">Cart is empty.</div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn ghost">Clear</button>
+        <a id="checkout" class="btn primary" href="#" target="_blank" rel="noopener">Checkout</a>
+      </div>
+      <p class="muted small">* Demo checkout for portfolio/testing (no real payment).</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact section">
+    <div class="container grid-2">
+      <div>
+        <h2>Contact</h2>
+        <p>Question about seats, dates, or refunds? Message us and we’ll help.</p>
+        <form id="contact-form">
+          <div class="field">
+            <label>Name</label>
+            <input required type="text" placeholder="Your name"/>
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input required type="email" placeholder="you@example.com"/>
+          </div>
+          <div class="field">
+            <label>Message</label>
+            <textarea required rows="4" placeholder="Write your message"></textarea>
+          </div>
+          <button class="btn primary" type="submit">Send</button>
+        </form>
+      </div>
+      <div class="card">
+        <img alt="Stage lights" src="https://images.unsplash.com/photo-1518481612222-68bbe828ecd1?q=80&w=1200&auto=format&fit=crop"/>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> d-konsertic · Built with ♥ · <a href="https://github.com/Dinymnr/d-konsertic" target="_blank" rel="noopener">GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>window.DK_EVENTS = [
+    {
+      id:"tswift",
+      artist:"Taylor Swift",
+      title:"The Eras Tour",
+      date:"2025-10-12",
+      city:"Singapore",
+      venue:"National Stadium",
+      price:"IDR 3.200.000",
+      img:"https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"nctd",
+      artist:"NCT DREAM",
+      title:"THE DREAM SHOW",
+      date:"2025-09-20",
+      city:"Jakarta",
+      venue:"JIExpo",
+      price:"IDR 1.250.000",
+      img:"https://images.unsplash.com/photo-1518895949257-7621c3c786d7?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"hindia",
+      artist:"Hindia",
+      title:"Lagipula Hidup Akan Berakhir Tour",
+      date:"2025-11-02",
+      city:"Bandung",
+      venue:"Sasana Budaya Ganesha",
+      price:"IDR 350.000",
+      img:"https://images.unsplash.com/photo-1546707012-c46675f12772?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"bp",
+      artist:"BLACKPINK",
+      title:"World Tour Encore",
+      date:"2026-01-15",
+      city:"Bangkok",
+      venue:"Rajamangala Stadium",
+      price:"IDR 2.900.000",
+      img:"https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"pam",
+      artist:"Pamungkas",
+      title:"Live in Jakarta",
+      date:"2025-12-05",
+      city:"Jakarta",
+      venue:"Istora Senayan",
+      price:"IDR 450.000",
+      img:"https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"tulus",
+      artist:"Tulus",
+      title:"Manusia Tour",
+      date:"2025-09-28",
+      city:"Yogyakarta",
+      venue:"Jogja Expo Center",
+      price:"IDR 500.000",
+      img:"https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"amizah",
+      artist:"Nadin Amizah",
+      title:"Selamat Ulang Tahun Tour",
+      date:"2025-08-30",
+      city:"Surabaya",
+      venue:"DBL Arena",
+      price:"IDR 350.000",
+      img:"https://images.unsplash.com/photo-1507878866276-a947ef722fee?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      id:"bruno",
+      artist:"Bruno Mars",
+      title:"Live in KL",
+      date:"2025-11-18",
+      city:"Kuala Lumpur",
+      venue:"Bukit Jalil",
+      price:"IDR 3.000.000",
+      img:"https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1200&auto=format&fit=crop"
+    }
+  ];</script>
+  <script src="script.js"></script>
+</body>
+</html>
